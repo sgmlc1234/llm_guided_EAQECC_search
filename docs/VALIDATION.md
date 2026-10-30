@@ -134,9 +134,21 @@ Lean, SAT/Magma or model-generation run.
 Both Theorem 1 and the supporting Lemma 2 passed Comparator and its Lean-kernel
 replay on Linux x86_64. All thirteen original package files remain unchanged,
 and all ten dependency revisions match the original lockfile. The full logs,
-binary hashes, failed unpatched attempt and one-line landrun CLI repair are in
-[the verification record](../formal/eaqecc/verification/linux-2026-09-21/README.md).
+binary hashes, failed unpatched attempt and one-line landrun CLI repair were in
+the verification record of that run, which the run of 2026-10-30 below replaces.
 The patch inserts an argument separator before the sandboxed executable; no
 exporter, comparison, axiom-policy or kernel-checking logic was changed. The
 optional nanoda checker was not enabled. Private server addresses and raw
 unredacted operational logs are excluded from Git.
+
+## Module rename and Linux Comparator run, 2026-10-30
+
+The Lean module and namespace were renamed to `EAQECCFamily`; the proofs are
+unchanged. A kernel build on macOS arm64 and a Comparator run on Linux x86_64
+passed for Theorem 1 and Lemma 2 with the same Lean toolchain, package
+revisions and Comparator, lean4export and landrun binaries as the run of
+2026-09-21. See [the verification record](../formal/eaqecc/verification/linux-2026-10-30/README.md).
+The manuscript moved to `paper/manuscript/` with author names, and the
+double-blind release builder and its test were removed. The archive manifest,
+the deterministic reproduction tier, the evidence audits and the tests that run
+on Python 3.9 pass.
