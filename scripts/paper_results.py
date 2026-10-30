@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def index(root):
-    table = (root / 'paper/iclr2027/paper/tab_results.tex').read_text()
+    table = (root / 'paper/manuscript/paper/tab_results.tex').read_text()
     pattern = (r'\[\[(\d+),(\d+),(\d+)(?:\\text\{--\}(\d+))?;(\d+)\]\]_(\d+)'
                r'\$ & \$(?:\\mathbf\{)?(\d+)')
     rows = re.findall(pattern, table)

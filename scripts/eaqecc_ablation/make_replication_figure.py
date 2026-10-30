@@ -8,7 +8,7 @@ from make_figure import step_coordinates
 
 def render():
     bundle = ROOT / 'experiments/hitl_replication'
-    out = ROOT / 'paper/iclr2027/figures'
+    out = ROOT / 'paper/manuscript/figures'
     held = read(bundle / 'heldout_results.json')
     controls = read(bundle / 'matched_controls/results.json')
     assert read(bundle / 'matched_controls/status.json')['state'] == 'COMPLETED'

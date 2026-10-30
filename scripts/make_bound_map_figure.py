@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-ap.add_argument("--target", default="iclr", choices=["iclr", "pra", "both"],
-                help="which layout to emit (default iclr)")
+ap.add_argument("--target", default="column", choices=["column", "pra", "both"],
+                help="which layout to emit (default column)")
 ap.add_argument("--data", default=str(ROOT / "artifacts" / "tables" / "bound_map.json"))
 ap.add_argument("--out-dir", default=str(ROOT / "figures"),
                 help="directory for fig_boundmap_<target>.tex")
@@ -93,7 +93,7 @@ for q in (2, 3, 4, 5):
 
 
 # ---------------------------------------------------------------- emit
-# Two targets share one grid: the PRA figure* and the ICLR single-column
+# Two targets share one grid: the PRA figure* and the single-column
 # figure, which relabels the same classes in the pipeline's own vocabulary.
 FILL = {"thm": "achieve", "deep": "achieve", "lift": "achieve",
         "ref": "refute", "wall": "refute"}
@@ -102,13 +102,13 @@ OPACITY = {"thm": "1", "deep": "1", "lift": "0.22", "ref": "0.55",
 
 # The two targets want opposite shapes. PRA figures span both columns, so
 # a flat strip of four panels fits the page width and costs only a band of
-# height. The ICLR figure is single-column, where a strip would shrink the
+# height. The column figure is single-column, where a strip would shrink the
 # cells past legibility, so it gets the 2x2 block.
 PANEL_GRID = {2: (0, 0), 3: (1, 0), 4: (0, 1), 5: (1, 1)}
 PANEL_ROW = {2: (0, 0), 3: (1, 0), 4: (2, 0), 5: (3, 0)}
 # per target: panels, x-pitch, y-pitch, cell size, legend columns.
 LAYOUT = {"pra":  (PANEL_ROW,  18.4, 0.0, "2.02mm", 3),
-          "iclr": (PANEL_GRID, 20.5, -16.0, "3.05mm", 3)}
+          "column": (PANEL_GRID, 20.5, -16.0, "3.05mm", 3)}
 
 LEGEND = {
     "pra": [
@@ -119,7 +119,7 @@ LEGEND = {
         ("wall", r"search wall --- \emph{not} a proof"),
         ("bdh", r"BDH diagonal $c=n-3$"),
     ],
-    "iclr": [
+    "column": [
         ("thm", r"Code exists: $c=n-q-1$"),
         ("deep", r"Code exists: $c<n-q-1$"),
         ("lift", r"Code exists: $c>n-q-1$"),
@@ -145,7 +145,7 @@ CAPTION = {
   $d=n-1$: rows are lengths $n$, columns ebits $c$. No table of best-known
   codes is published at $q=4,5$, so every filled cell there is new. The key
   is below the panels and Sec.~\ref{sec:tables} reads the map.}""",
-    "iclr": r"""\caption{Linear stabilizer EAQECCs at $k=1$, target distance $n-1$.}""",
+    "column": r"""\caption{Linear stabilizer EAQECCs at $k=1$, target distance $n-1$.}""",
 }
 
 
@@ -183,7 +183,7 @@ def emit(target):
         for n in range(NLO, NHI + 1):
             for c in range(0, min(n - 1, CHI) + 1):
                 kind = grid.get((q, n, c), (None, 0))[0]
-                if target == "iclr" and kind == "ref" and not any(
+                if target == "column" and kind == "ref" and not any(
                     e["q"] == q and e["n"] == n and e["k"] == 1
                     and e["d"] == n - 1 and e["c"] >= c for e in REFUTATIONS
                 ):
@@ -217,7 +217,7 @@ def emit(target):
         A(f"    \\node[hd, anchor=west, inner xsep=0pt, outer sep=0pt] at (-0.5,{NHI+1.5}) {{$q={q}$}};")
         A(r"  \end{scope}")
 
-    if target == "iclr":
+    if target == "column":
         # Balance the left-side axis labels with equal empty space on
         # the right, so the four plotted blocks themselves are centered.
         A(f"\\coordinate (panel-center) at ({(DX + CHI) / 2},0);")
@@ -269,7 +269,7 @@ def emit(target):
 
 out_dir = Path(ARGS.out_dir)
 out_dir.mkdir(parents=True, exist_ok=True)
-for target in (["iclr", "pra"] if ARGS.target == "both" else [ARGS.target]):
+for target in (["column", "pra"] if ARGS.target == "both" else [ARGS.target]):
     dst = out_dir / f"fig_boundmap_{target}.tex"
     dst.write_text(emit(target))
     print(f"{target}: {len(grid)} cells -> {dst}")

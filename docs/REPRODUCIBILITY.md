@@ -3,8 +3,8 @@
 Start with the [reviewer guide](REVIEWER_GUIDE.md) and the [paper result map](RESULTS_AND_EVIDENCE.md).
 
 What a reader needs in order to check each thing the paper says, and where
-it lives. Organised the way ICLR's reproducibility guidance asks: code,
-data, environment, randomness, compute, and what is *not* reproducible.
+it lives, organised by code, data, environment, randomness, compute, and
+what is *not* reproducible.
 
 | Item | Where | Notes |
 |---|---|---|

@@ -12,12 +12,12 @@ verification and replay.
 This repository contains the paper, generated programs, controlled-study records,
 code constructions, formal proofs, nonexistence certificates and reproduction tools.
 
-[Paper](paper/iclr2027/paper/main.pdf) · [Start reproducing](docs/REVIEWER_GUIDE.md) · [Result-to-evidence map](docs/RESULTS_AND_EVIDENCE.md) · [Validation record](docs/VALIDATION.md) · [SAT & Magma setup](docs/EXTERNAL_VERIFICATION.md)
+[Paper](paper/manuscript/paper/main.pdf) · [Start reproducing](docs/REVIEWER_GUIDE.md) · [Result-to-evidence map](docs/RESULTS_AND_EVIDENCE.md) · [Validation record](docs/VALIDATION.md) · [SAT & Magma setup](docs/EXTERNAL_VERIFICATION.md)
 
 ## The researcher-in-the-loop discovery pipeline
 
 <p align="center">
-  <img src="paper/iclr2027/figures/discovery_pipeline.png" alt="Figure 1: researcher-in-the-loop program evolution, mathematical generalization and Lean proof checking, with separate code and nonexistence verification" width="900">
+  <img src="paper/manuscript/figures/discovery_pipeline.png" alt="Figure 1: researcher-in-the-loop program evolution, mathematical generalization and Lean proof checking, with separate code and nonexistence verification" width="900">
 </p>
 
 Researchers supply mathematical directions, inspect verified codes and refine
@@ -77,9 +77,9 @@ computations separately check implemented instances.
 
 Appendix B.3 distinguishes researcher proposals, model tasks, exact feedback and
 information withheld. Its text-first summaries also have standalone vector views:
-[initial search](paper/iclr2027/task_specs/initial.svg),
-[after generalization](paper/iclr2027/task_specs/updated.svg) and
-[controlled study](paper/iclr2027/task_specs/controlled.svg).
+[initial search](paper/manuscript/task_specs/initial.svg),
+[after generalization](paper/manuscript/task_specs/updated.svg) and
+[controlled study](paper/manuscript/task_specs/controlled.svg).
 The original task files remain unchanged.
 
 **What can be reproduced.** Readers can verify supplied code matrices, generate
@@ -104,7 +104,7 @@ to search the symplectic dual. The comparison measures what changes when a new
 proposal can use earlier programs and their evaluation feedback.
 
 <p align="center">
-  <img src="paper/iclr2027/figures/hitl_replication.png" alt="Prospective eight-block replication: program generation and generalization to longer codes" width="900">
+  <img src="paper/manuscript/figures/hitl_replication.png" alt="Prospective eight-block replication: program generation and generalization to longer codes" width="900">
 </p>
 
 **New eight-block replication.** At lengths 9 and 11, independent success is
@@ -142,7 +142,7 @@ iterative programs. The independent generation sample is still four blocks.
 | 15 | 0/32 | 0/32 | 1/128 | 20/128 |
 
 <p align="center">
-  <img src="paper/iclr2027/figures/hitl_followup.png" alt="Longer-code outcomes in the original frozen-program repeat" width="900">
+  <img src="paper/manuscript/figures/hitl_followup.png" alt="Longer-code outcomes in the original frozen-program repeat" width="900">
 </p>
 
 **A concrete program improvement.** The selected block-3 program in Algorithm 2
@@ -155,7 +155,7 @@ validation selection is retained; the better parent is not substituted after
 looking at the new tests.
 
 The shorter-length outcomes remain in the table above and the manuscript text.
-The [complete four-length plot](paper/iclr2027/figures/hitl_followup_all_lengths.pdf)
+The [complete four-length plot](paper/manuscript/figures/hitl_followup_all_lengths.pdf)
 is retained as a supplementary view.
 
 [Original study](experiments/hitl_ablation/README.md) · [Complete follow-up and replay](experiments/hitl_followup/README.md) · [Result-to-evidence map](docs/RESULTS_AND_EVIDENCE.md)
@@ -172,7 +172,7 @@ support the 23 nonbinary constructions.
 | **115** across q=2,3,4,5 | **54** | **10** |
 
 <p align="center">
-  <img src="paper/iclr2027/figures/construction_map.png" alt="Figure 3: constructions, certified exclusions and unresolved searches for distance n minus 1 at q equal to 2, 3, 4 and 5, including the full legend" width="900">
+  <img src="paper/manuscript/figures/construction_map.png" alt="Figure 3: constructions, certified exclusions and unresolved searches for distance n minus 1 at q equal to 2, 3, 4 and 5, including the full legend" width="900">
 </p>
 
 The map distinguishes a verified construction, a certified exclusion and a
@@ -190,7 +190,7 @@ sets. [Every row of Tables 1 and 2 has a code link](docs/RESULTS_AND_EVIDENCE.md
 ## How the search program changed
 
 <p align="center">
-  <img src="paper/iclr2027/figures/program_evolution.png" alt="Figure 2: campaign seed versus Algorithm 1, comparing fixed and progress-dependent target sampling, fresh initialization and resumed search, and local Pauli updates with added generator-row rotation" width="900">
+  <img src="paper/manuscript/figures/program_evolution.png" alt="Figure 2: campaign seed versus Algorithm 1, comparing fixed and progress-dependent target sampling, fresh initialization and resumed search, and local Pauli updates with added generator-row rotation" width="900">
 </p>
 
 Algorithm 1 presents the archived
@@ -402,11 +402,11 @@ python3 scripts/eaqecc_ablation/make_figure.py
 ```
 
 These commands audit or replay the latest study without model calls. Older
-ablation datasets and utilities are preserved outside the submission tree;
+ablation datasets and utilities are preserved outside the released tree;
 [docs/EXPERIMENT_ARCHIVING.md](docs/EXPERIMENT_ARCHIVING.md) explains the boundary.
 Historical discovery programs and their deterministic fingerprints remain as
 mathematical provenance and replay inputs. The current manuscript and figure
-sources are under [paper/iclr2027](paper/iclr2027).
+sources are under [paper/manuscript](paper/manuscript).
 
 ## Evolving new programs
 
@@ -436,22 +436,15 @@ artifacts/tables/                  EA-Plotkin corrections, bound map
 artifacts/magma/                   Magma export, archived log, version
 artifacts/campaigns/               campaign logs, the top evolved programs, and prompts/ (task specifications, recovered from the service)
 experiments/hitl_ablation/        latest shared-guidance study and its complete provenance
-paper/iclr2027/                   current manuscript, style files and figures
+paper/manuscript/                   current manuscript, style files and figures
 tests/                             negative controls, evaluator, determinism
-docs/                              GCP setup, reproducibility checklist, anonymization checklist
+docs/                              GCP setup, reproducibility checklist
 ```
 
 Everything under `artifacts/` is hashed in `MANIFEST.sha256`; a change
 there without a manifest update fails `archive-integrity`, by design.
 The latest study has its own `experiments/hitl_ablation/MANIFEST.sha256`,
 checked by the portable ablation audit.
-
-## Anonymous release
-
-[Release instructions](docs/ANONYMIZATION.md) build a checked ZIP without Git
-history or internal editing notes. Original data and prior exploratory studies
-remain in a separate research archive. Current failures and excluded proposals
-are preserved. The release builder does not publish or push anything.
 
 ## License
 

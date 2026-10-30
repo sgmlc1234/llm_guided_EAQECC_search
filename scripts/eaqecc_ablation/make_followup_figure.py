@@ -7,7 +7,7 @@ from make_figure import step_coordinates
 
 
 def render(all_lengths=False):
-    bundle=ROOT/'experiments/hitl_followup';out=ROOT/'paper/iclr2027/figures'
+    bundle=ROOT/'experiments/hitl_followup';out=ROOT/'paper/manuscript/figures'
     rows=read(bundle/'results.json');protocol=read(bundle/'protocol.json')
     assert read(bundle/'status.json')['state']=='COMPLETED' and len(rows)==1560
     stem='hitl_followup_all_lengths' if all_lengths else 'hitl_followup'

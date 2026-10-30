@@ -1,4 +1,4 @@
-"""Build the editable, single-TeX ICLR manuscript ZIP used for coauthor review."""
+"""Build the editable, single-TeX manuscript ZIP used for coauthor review."""
 
 import argparse
 import hashlib
@@ -10,8 +10,8 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PAPER = ROOT / "paper/iclr2027/paper"
-FIGURES = ROOT / "paper/iclr2027/figures"
+PAPER = ROOT / "paper/manuscript/paper"
+FIGURES = ROOT / "paper/manuscript/figures"
 INPUT = re.compile(r"\\input\{([^{}]+)\}")
 
 
@@ -94,8 +94,7 @@ latexmk -xelatex main.tex
   `fancyhdr.sty`: 제출 스타일 파일입니다.
 
 Figure 6의 DAG도 `main.tex`에 TikZ로 포함되어 있습니다. 논문 컴파일에는
-Magma, SAT solver, Lean, 클라우드 계정 또는 익명 저장소의 실행 환경이
-필요하지 않습니다.
+Magma, SAT solver, Lean 또는 클라우드 계정이 필요하지 않습니다.
 
 ## 검증
 

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / 'formal/eaqecc'
-MODULES = Path('CodingTheoryLib/Research/ICLR2027EAQECC')
+MODULES = Path('CodingTheoryLib/Research/EAQECCFamily')
 AXIOMS = {'propext', 'Quot.sound', 'Classical.choice'}
 
 

@@ -2,7 +2,7 @@
 
 Run commands from the extracted repository root. No account, network request or
 LLM call is needed for the checks below. The current paper is in
-[paper/iclr2027/paper/main.pdf](../paper/iclr2027/paper/main.pdf).
+[paper/manuscript/paper/main.pdf](../paper/manuscript/paper/main.pdf).
 The [result-to-evidence map](RESULTS_AND_EVIDENCE.md) links each reported result.
 
 ## 1. Inspect the supplied evidence
@@ -25,18 +25,6 @@ successes come from the selected `b02_evolution_g02`: 3/4 at n=13 and 3/4 at n=1
 This audit uses archived records; it does not execute fresh model sampling.
 `paper_results.py` locates every Table 1/2 matrix and its checksum, and verifies
 all displayed historical intervals. It checks links, not distances by itself.
-
-The release ZIP includes a full-file `RELEASE_MANIFEST.sha256`. Before creating
-a virtual environment or other files inside the release, check it with:
-
-```bash
-python3 scripts/release/audit.py .
-```
-
-The audit uses Poppler (`pdftotext`, `pdfinfo`) for PDF content/metadata inspection;
-without it the PDF inspection is reported as PARTIAL. A new local environment or
-rerun output is intentionally not in the immutable release manifest. Keep an
-untouched extracted copy for subsequent integrity checks.
 
 ## 2. Recompute mathematical results
 
@@ -134,7 +122,7 @@ on the mathematical normalization lemma; see [its documentation](qutrit_certific
 python -m pip install -r requirements-dev.txt
 python -m pytest
 python scripts/eaqecc_ablation/make_figure.py
-cd paper/iclr2027/paper
+cd paper/manuscript/paper
 tectonic -X compile main.tex
 ```
 

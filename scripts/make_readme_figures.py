@@ -10,8 +10,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT / 'paper/iclr2027/paper'
-OUT = ROOT / 'paper/iclr2027/figures'
+PAPER = ROOT / 'paper/manuscript/paper'
+OUT = ROOT / 'paper/manuscript/figures'
 PREAMBLE = r'''\documentclass[border=2pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{times,amsmath,amssymb,tikz,xcolor,graphicx,tabularx}

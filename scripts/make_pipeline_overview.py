@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the ICLR vector overview, including between-campaign HITL work."""
+"""Generate the vector overview, including between-campaign HITL work."""
 
 import argparse
 import json

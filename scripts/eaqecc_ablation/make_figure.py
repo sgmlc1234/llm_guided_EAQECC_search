@@ -81,5 +81,5 @@ def render(bundle, out):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--bundle',type=Path,default=BUNDLE)
-    ap.add_argument('--out',type=Path,default=ROOT/'paper/iclr2027/figures')
+    ap.add_argument('--out',type=Path,default=ROOT/'paper/manuscript/figures')
     args=ap.parse_args();render(args.bundle.resolve(),args.out.resolve())

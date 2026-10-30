@@ -114,11 +114,11 @@ Magma is already on PATH, the auditor prefers it; use the local installation or
 an environment without that local executable to select SSH. No remote execution
 is attempted unless the host is explicitly configured.
 
-## 3. Keep installation state outside the anonymous release
+## 3. Keep installation state out of Git
 
 Do not add binaries, tool clones, `magmapassfile`, credentials, host configuration
 or machine-local reports to Git. The environment variables above are execution
-settings, not manuscript inputs. The anonymous ZIP contains the original evidence
+settings, not manuscript inputs. The repository contains the original evidence
 and generic instructions, while your fresh verification outputs stay separate.
 
 ## Fresh replay resource measurements

@@ -64,10 +64,10 @@ full-file manifest and writes the ZIP only on PASS. Identity-specific checks use
 a private term list that is not distributed. The original 1,512 protected files
 (model programs, complete latest-study records, codes, campaign records,
 snapshots and certificates) remain byte-identical to the pre-cleanup snapshot.
-The root archive manifest was refreshed only for anonymizing one historical log.
+The root archive manifest was refreshed only for sanitizing one historical log.
 Raw originals, internal editorial notes and Git history remain recoverable in a
 separate private archive. These local validation checks do not claim that the
-remote CI jobs have run or that a public Git account/history is anonymous.
+remote CI jobs have run.
 
 ## Manuscript and README update, 2026-09-16
 
@@ -90,7 +90,7 @@ issues: Python 3.9 cannot execute the study helper's `int.bit_count`, and the
 macOS runner could not install the pinned Python 3.12.12 build. Its replay-artifact
 upload also rejected a relative parent-directory path. The Python 3.12
 deterministic job, external solver/checker job, historical replay, lint and
-anonymous-release jobs passed. This documentation/layout update does not change
+release-package jobs passed. This documentation/layout update does not change
 those workflow settings or the preserved experimental runtime.
 
 ## Lean certificate integration, 2026-09-16

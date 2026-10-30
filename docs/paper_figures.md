@@ -28,7 +28,7 @@ its existing sizes and logo artwork.
 Run `python3 scripts/eaqecc_ablation/make_figure.py` from the repository root.
 It needs Tectonic and Poppler to export standalone PDF, SVG and PNG alongside
 `hitl_ablation_content.tex`. The main manuscript inputs the generated TikZ.
-Run `python3 scripts/make_pipeline_overview.py --out-dir paper/iclr2027/paper`
+Run `python3 scripts/make_pipeline_overview.py --out-dir paper/manuscript/paper`
 to regenerate Figure 1 with the same family. Raw study data are unchanged.
 
 Figure 1 is placed immediately after the pipeline introduction (around review
@@ -46,7 +46,7 @@ python3 scripts/build_bound_map.py --out ../checks/bound_map.json
 python3 scripts/make_bound_map_figure.py --data ../checks/bound_map.json --out-dir ../checks/figure3
 ```
 
-The output is `fig_boundmap_iclr.tex`. Pass the positional argument `latest` to
+The output is `fig_boundmap_column.tex`. Pass the positional argument `latest` to
 `build_bound_map.py` only for an explicitly updated comparison, not paper replay.
 Figure 2 compares the campaign seed with rank05 in `fig_program.tex`;
 Algorithm 2 and the controlled comparison describe a separate preserved program.
@@ -54,7 +54,7 @@ Algorithm 2 and the controlled comparison describe a separate preserved program.
 ## Figures embedded in the README
 
 The README uses PNG previews of the paper figures, with PDF/SVG companions
-under `paper/iclr2027/figures/`. Figures 1 and 4 use their existing generators.
+under `paper/manuscript/figures/`. Figures 1 and 4 use their existing generators.
 Run `python3 scripts/make_readme_figures.py` to export Figures 2 and 3 from the
 current manuscript TeX. These exports omit the paper captions and replace the
 external appendix reference with “archived prompts”; plotted content and the
@@ -76,7 +76,7 @@ the TeX blocks and matching SVG/PDF/PNG views with:
 python3 scripts/make_task_spec_panels.py
 ```
 
-The vector exports are in `paper/iclr2027/task_specs/`. Their content is explicitly
+The vector exports are in `paper/manuscript/task_specs/`. Their content is explicitly
 labeled as structured summaries; the original task files are unchanged. The
 former reproduction appendix has been removed; the controlled-study appendix is
 now Appendix C, and Algorithm 2 is in C.4.
@@ -100,8 +100,8 @@ Lemma 2 certificate remains in the codebase.
 Generate native TikZ and the standalone source with:
 
 ```bash
-python3 scripts/make_pipeline_overview.py --out-dir paper/iclr2027/paper --standalone
-tectonic -X compile paper/iclr2027/paper/fig_overview_standalone.tex
+python3 scripts/make_pipeline_overview.py --out-dir paper/manuscript/paper --standalone
+tectonic -X compile paper/manuscript/paper/fig_overview_standalone.tex
 ```
 
 Export that PDF with `pdftocairo -svg` for the matching SVG. Figure geometry,
@@ -121,7 +121,7 @@ the two-panel paper figure with `python scripts/eaqecc_ablation/make_followup_fi
 Use `--all-lengths` to generate `hitl_followup_all_lengths.{pdf,png,svg}` separately;
 this reproduces the complete four-panel record without overwriting the paper figure.
 
-Figure 6 is native TikZ in `paper/iclr2027/paper/fig_lean_dependencies.tex`.
+Figure 6 is native TikZ in `paper/manuscript/paper/fig_lean_dependencies.tex`.
 It groups mathematical dependencies from the preserved `Theorem1.lean` source,
 not every declaration in its import graph. The dashed edge marks the standard
 stabilizer correspondence used in the paper, outside the algebraic certificate.

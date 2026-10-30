@@ -2,8 +2,8 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'formal/eaqecc/CodingTheoryLib/Research/ICLR2027EAQECC'
-PAPER = ROOT / 'paper/iclr2027/paper'
+SOURCE = ROOT / 'formal/eaqecc/CodingTheoryLib/Research/EAQECCFamily'
+PAPER = ROOT / 'paper/manuscript/paper'
 
 
 def main():
